@@ -19,29 +19,26 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   background-repeat: no-repeat;
 }
 
-.gallery-background,
-.left-text-section,
-.bg-circle { display: none !important; }
+.gallery-background, .left-text-section, .bg-circle { display: none !important; }
 
-/* ========== OUTER WHITE CARD ========== */
+/* ========== OUTER CARD ========== */
+/* Photo ratio: card takes ~86% width, left panel ~46% of card width */
 .login-card {
   display: flex;
-  width: 88vw;
-  max-width: 1100px;
-  height: 82vh;
-  max-height: 720px;
-  min-height: 560px;
+  width: 86vw;
+  max-width: 1080px;
+  height: 78vh;
+  max-height: 660px;
+  min-height: 520px;
   background: #ffffff;
-  border-radius: 24px;
+  border-radius: 20px;
   overflow: hidden;
-  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255,255,255,0.06);
   position: relative;
   z-index: 10;
   animation: cardIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
   padding: 0;
   margin: 0;
-  max-height: 82vh;
-  backdrop-filter: none;
   border: none;
 }
 
@@ -51,26 +48,27 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
 }
 
 /* ========== LEFT DARK PANEL ========== */
+/* In the photo the left panel is ~46% wide with inner margin (rounded inside white card) */
 .login-card-left {
-  width: 42%;
+  width: 46%;
   flex-shrink: 0;
-  margin: 12px;
-  border-radius: 16px;
+  margin: 10px;
+  border-radius: 14px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 36px 36px 42px;
+  padding: 32px 36px 40px;
   position: relative;
   overflow: hidden;
-  background: linear-gradient(165deg, #0e2233 0%, #0c2e2a 50%, #091e2b 100%);
+  background: linear-gradient(165deg, #0d2035 0%, #0b2d29 55%, #081d2a 100%);
 }
 
 .login-card-left::after {
   content: "";
   position: absolute;
-  bottom: -80px; left: -60px;
-  width: 380px; height: 380px;
-  background: radial-gradient(circle, rgba(0, 190, 150, 0.25) 0%, transparent 65%);
+  bottom: -100px; left: -80px;
+  width: 420px; height: 420px;
+  background: radial-gradient(circle, rgba(0,200,160,0.28) 0%, transparent 65%);
   pointer-events: none;
 }
 
@@ -80,20 +78,23 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   inset: 0;
   pointer-events: none;
   background-image:
-    radial-gradient(1px 1px at 18% 22%, rgba(255,255,255,0.4)  0%, transparent 100%),
-    radial-gradient(1px 1px at 55% 12%, rgba(255,255,255,0.28) 0%, transparent 100%),
-    radial-gradient(1px 1px at 78% 35%, rgba(255,255,255,0.22) 0%, transparent 100%),
-    radial-gradient(1px 1px at 32% 55%, rgba(255,255,255,0.2)  0%, transparent 100%),
-    radial-gradient(1.5px 1.5px at 60% 68%, rgba(255,255,255,0.25) 0%, transparent 100%),
-    radial-gradient(1px 1px at 12% 78%, rgba(255,255,255,0.18) 0%, transparent 100%),
-    radial-gradient(1px 1px at 85% 80%, rgba(255,255,255,0.2)  0%, transparent 100%);
+    radial-gradient(1px 1px at 15% 18%, rgba(255,255,255,0.45) 0%, transparent 100%),
+    radial-gradient(1px 1px at 50% 10%, rgba(255,255,255,0.3)  0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 72% 28%, rgba(255,255,255,0.25) 0%, transparent 100%),
+    radial-gradient(1px 1px at 30% 50%, rgba(255,255,255,0.2)  0%, transparent 100%),
+    radial-gradient(1px 1px at 58% 62%, rgba(255,255,255,0.28) 0%, transparent 100%),
+    radial-gradient(1px 1px at 10% 72%, rgba(255,255,255,0.2)  0%, transparent 100%),
+    radial-gradient(1px 1px at 82% 75%, rgba(255,255,255,0.22) 0%, transparent 100%),
+    radial-gradient(1px 1px at 40% 85%, rgba(255,255,255,0.18) 0%, transparent 100%),
+    radial-gradient(1px 1px at 66% 90%, rgba(255,255,255,0.15) 0%, transparent 100%);
 }
 
+/* tagline top — "TURN STRUCTURE INTO EXPERIENCE." with line */
 .left-tagline {
-  font-size: 0.58em;
-  letter-spacing: 0.2em;
+  font-size: 0.56em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.5);
+  color: rgba(255,255,255,0.48);
   font-weight: 500;
   display: flex;
   align-items: center;
@@ -102,23 +103,30 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   z-index: 1;
 }
 .left-tagline::after {
-  content: ""; flex: 1; height: 1px;
-  background: rgba(255,255,255,0.22);
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(255,255,255,0.2);
 }
 
-.left-bottom { position: relative; z-index: 1; }
+/* headline bottom — big serif */
+.left-bottom {
+  position: relative;
+  z-index: 1;
+}
 .left-bottom h2 {
   font-family: 'Georgia', 'Times New Roman', serif;
-  font-size: 3em;
+  font-size: 3.2em;
   font-weight: 700;
-  color: #fff;
-  line-height: 1.08;
-  margin-bottom: 18px;
+  color: #ffffff;
+  line-height: 1.06;
+  margin-bottom: 16px;
+  letter-spacing: -0.5px;
 }
 .left-bottom p {
-  font-size: 0.82em;
-  color: rgba(255,255,255,0.5);
-  line-height: 1.65;
+  font-size: 0.8em;
+  color: rgba(255,255,255,0.48);
+  line-height: 1.7;
 }
 
 /* ========== RIGHT WHITE PANEL ========== */
@@ -127,42 +135,57 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 0 64px;
+  padding: 48px 60px;
   background: #ffffff;
   overflow: hidden;
 }
 
-/* ========== LOGO ========== */
+/* ========== LOGO — icon + "Forma" text ========== */
 .logo-section {
   display: flex;
   align-items: center;
-  gap: 9px;
-  margin-bottom: 24px;
+  gap: 8px;
+  margin-bottom: 32px;
 }
-.logo-icon { width: 28px; height: 28px; }
-.logo-icon img { width: 100%; height: 100%; object-fit: contain; }
+.logo-icon {
+  width: 28px;
+  height: 28px;
+}
+.logo-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
 .logo {
-  font-size: 1.1em;
+  font-size: 1.15em;
   font-weight: 700;
   color: #0f172a;
   background: none;
   -webkit-text-fill-color: unset;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
 
 /* ========== HEADER ========== */
-.login-header { text-align: left; margin-bottom: 20px; }
+/* Photo: very large bold "Welcome Back" */
+.login-header {
+  text-align: left;
+  margin-bottom: 28px;
+}
 .login-header h2 {
-  font-size: 2.6em;
+  font-size: 3em;
   font-weight: 800;
   color: #0f172a;
-  letter-spacing: -0.035em;
-  margin-bottom: 5px;
+  letter-spacing: -0.04em;
+  margin-bottom: 7px;
   line-height: 1;
 }
-.login-header p { font-size: 0.8em; color: #94a3b8; }
+.login-header p {
+  font-size: 0.82em;
+  color: #94a3b8;
+  line-height: 1.4;
+}
 
-/* ========== UNVERIFIED EMAIL BANNER ========== */
+/* ========== UNVERIFIED BANNER ========== */
 .unverified-banner {
   display: flex;
   gap: 12px;
@@ -174,95 +197,51 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   margin-bottom: 16px;
   animation: fadeIn 0.3s ease;
 }
-
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(-6px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-
 .unverified-banner-icon {
-  flex-shrink: 0;
-  width: 20px;
-  height: 20px;
-  color: #d97706;
-  margin-top: 1px;
-
-  svg { width: 100%; height: 100%; }
+  flex-shrink: 0; width: 20px; height: 20px;
+  color: #d97706; margin-top: 1px;
 }
-
+.unverified-banner-icon svg { width: 100%; height: 100%; }
 .unverified-banner-body { flex: 1; }
-
-.unverified-banner-title {
-  font-size: 0.82em;
-  font-weight: 700;
-  color: #92400e;
-  margin-bottom: 3px;
-}
-
-.unverified-banner-sub {
-  font-size: 0.76em;
-  color: #78350f;
-  line-height: 1.5;
-  margin-bottom: 10px;
-}
-
+.unverified-banner-title { font-size: 0.82em; font-weight: 700; color: #92400e; margin-bottom: 3px; }
+.unverified-banner-sub { font-size: 0.76em; color: #78350f; line-height: 1.5; margin-bottom: 10px; }
 .resend-success {
-  font-size: 0.75em;
-  color: #166534;
-  background: #f0fdf4;
-  border: 1px solid #86efac;
-  border-radius: 6px;
-  padding: 6px 10px;
-  margin-bottom: 8px;
+  font-size: 0.75em; color: #166534;
+  background: #f0fdf4; border: 1px solid #86efac;
+  border-radius: 6px; padding: 6px 10px; margin-bottom: 8px;
 }
-
 .resend-error {
-  font-size: 0.75em;
-  color: #991b1b;
-  background: #fef2f2;
-  border: 1px solid #fca5a5;
-  border-radius: 6px;
-  padding: 6px 10px;
-  margin-bottom: 8px;
+  font-size: 0.75em; color: #991b1b;
+  background: #fef2f2; border: 1px solid #fca5a5;
+  border-radius: 6px; padding: 6px 10px; margin-bottom: 8px;
 }
-
 .resend-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: #0f172a;
-  color: #fff;
-  border: none;
-  padding: 7px 14px;
-  border-radius: 6px;
-  font-size: 0.76em;
-  font-weight: 600;
-  cursor: pointer;
-  font-family: 'Poppins', sans-serif;
-  transition: background 0.2s;
-
-  &:hover:not(:disabled) { background: #1e293b; }
-  &:disabled { opacity: 0.6; cursor: not-allowed; }
+  display: inline-flex; align-items: center; gap: 6px;
+  background: #0f172a; color: #fff; border: none;
+  padding: 7px 14px; border-radius: 6px;
+  font-size: 0.76em; font-weight: 600; cursor: pointer;
+  font-family: 'Poppins', sans-serif; transition: background 0.2s;
 }
-
+.resend-btn:hover:not(:disabled) { background: #1e293b; }
+.resend-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 .btn-spinner {
-  width: 11px;
-  height: 11px;
+  width: 11px; height: 11px;
   border: 2px solid rgba(255,255,255,0.3);
-  border-top-color: #fff;
-  border-radius: 50%;
-  animation: spin 0.7s linear infinite;
-  display: inline-block;
+  border-top-color: #fff; border-radius: 50%;
+  animation: spin 0.7s linear infinite; display: inline-block;
 }
-
-@keyframes spin { to { transform: rotate(360deg); } }
 
 /* ========== FORM ========== */
 form { width: 100%; }
-.input-form { margin-bottom: 14px; }
+
+.input-form { margin-bottom: 16px; }
 .input-form label {
   display: block;
-  font-size: 0.82em;
+  font-size: 0.8em;
   font-weight: 600;
   color: #374151;
   margin-bottom: 6px;
@@ -291,14 +270,10 @@ form { width: 100%; }
 .left-icon { display: none; }
 
 .right-icon {
-  position: absolute;
-  right: 13px;
-  top: 50%;
+  position: absolute; right: 13px; top: 50%;
   transform: translateY(-50%);
   width: 16px; height: 16px;
-  cursor: pointer;
-  opacity: 0.38;
-  transition: opacity 0.2s;
+  cursor: pointer; opacity: 0.38; transition: opacity 0.2s;
 }
 .right-icon:hover { opacity: 0.7; }
 
@@ -317,7 +292,7 @@ form { width: 100%; }
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 18px;
+  margin-bottom: 20px;
 }
 .remember-me {
   display: flex; align-items: center; gap: 7px;
@@ -327,7 +302,8 @@ form { width: 100%; }
   width: 14px; height: 14px; accent-color: #0f172a; cursor: pointer;
 }
 .forgot-password {
-  font-size: 0.82em; color: #0f172a; font-weight: 500; text-decoration: none;
+  font-size: 0.82em; color: #0f172a;
+  font-weight: 500; text-decoration: none;
 }
 .forgot-password:hover { color: #334155; }
 
@@ -345,6 +321,7 @@ button[type="submit"] {
   font-family: 'Poppins', sans-serif;
   transition: background 0.2s;
   margin-bottom: 12px;
+  letter-spacing: 0.01em;
 }
 button[type="submit"]:hover { background: #1e293b; }
 button[type="submit"]:disabled { background: #cbd5e1; cursor: not-allowed; }
@@ -352,7 +329,7 @@ button[type="submit"]:disabled { background: #cbd5e1; cursor: not-allowed; }
 /* ========== GOOGLE ========== */
 .alternative { width: 100%; }
 .divider { display: none; }
-.social-buttons { display: flex; flex-direction: column; margin-bottom: 16px; }
+.social-buttons { display: flex; flex-direction: column; margin-bottom: 20px; }
 
 .social-btn {
   width: 100%;
@@ -388,20 +365,23 @@ button[type="submit"]:disabled { background: #cbd5e1; cursor: not-allowed; }
 }
 .signup-link a {
   color: #0f172a;
-  font-weight: 700;
   text-decoration: none;
   margin-left: 3px;
 }
+.signup-link strong { font-weight: 700; }
 
 .footer { display: none; }
 
+@keyframes spin { to { transform: rotate(360deg); } }
+
 /* ========== RESPONSIVE ========== */
 @media (max-width: 900px) {
-  .login-card { width: 94vw; height: auto; min-height: unset; }
+  .login-card { width: 94vw; height: auto; }
   .login-card-right { padding: 36px 32px; overflow-y: auto; }
 }
 @media (max-width: 650px) {
   .login-card { flex-direction: column; }
-  .login-card-left { width: calc(100% - 24px); min-height: 200px; }
+  .login-card-left { width: calc(100% - 20px); min-height: 200px; }
   .login-card-right { padding: 28px 24px; }
+  .login-header h2 { font-size: 2.2em; }
 }

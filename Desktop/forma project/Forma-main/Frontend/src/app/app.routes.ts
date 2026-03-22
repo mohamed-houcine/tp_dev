@@ -6,28 +6,26 @@ import { LoginComponent }                      from './features/auth/components/
 import { RegisterComponent }                   from './features/auth/components/register/register';
 import { EmailVerificationComponent }          from './features/auth/components/email-verification/email-verification';
 import { EmailVerificationRequiredComponent }  from './features/auth/components/email-verification-required/email-verification-required';
+import { ForgotPasswordComponent }             from './features/auth/components/forgot-password/forgot-password';
+import { ResetPasswordComponent }              from './features/auth/components/reset-password/reset-password';
 import { Home } from './features/home/home';
 
 export const routes: Routes = [
 
   // ── Root redirect ──────────────────────────────────────
-  // Logged-in + verified  → /home   (handled by GuestGuard on /login)
-  // Not logged in         → /login
   { path: '', redirectTo: 'login', pathMatch: 'full' },
 
-  // ── Guest-only routes (redirect away if already logged in) ──
-  { path: 'login',    component: LoginComponent,    canActivate: [GuestGuard] },
-  { path: 'register', component: RegisterComponent, canActivate: [GuestGuard] },
+  // ── Guest-only (redirect away if already logged in) ────
+  { path: 'login',           component: LoginComponent,           canActivate: [GuestGuard] },
+  { path: 'register',        component: RegisterComponent,        canActivate: [GuestGuard] },
+  { path: 'forgot-password', component: ForgotPasswordComponent,  canActivate: [GuestGuard] },
 
-  // ── Email verification (public — no token needed) ──────
-  // Anyone with the link in their email can land here
-  { path: 'verify-email', component: EmailVerificationComponent },
-
-  // ── Verify-required (logged in but not yet verified) ───
-  // AuthGuard would normally block, so this sits outside it
+  // ── Public — no auth needed ────────────────────────────
+  { path: 'verify-email',          component: EmailVerificationComponent },
   { path: 'verify-email-required', component: EmailVerificationRequiredComponent },
+  { path: 'reset-password',        component: ResetPasswordComponent },
 
-  // ── Protected routes (must be logged in + verified) ────
+  // ── Protected (must be logged in + verified) ───────────
   { path: 'home', component: Home, canActivate: [AuthGuard] },
 
   // ── Wildcard ───────────────────────────────────────────

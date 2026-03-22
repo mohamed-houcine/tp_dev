@@ -1,38 +1,39 @@
-package org.securinets.fst.user_service.dto;
+package tn.forma.users.dto;
+
+import java.time.LocalDateTime;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.time.LocalDateTime;
-
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
 public class UserStatsResponse {
+
     private Long userId;
     private String username;
-    
-    // Statistiques d'articles
+
+    // ── Article stats (populated by article service) ───────
     private Integer totalArticles;
     private Integer publishedArticles;
     private Integer draftArticles;
     private Long totalArticleViews;
     private Double averageViewsPerArticle;
-    
-    // Statistiques de profil
+
+    // ── Profile stats ──────────────────────────────────────
     private Long profileViews;
-    
-    // Activité récente
+
+    // ── Activity ───────────────────────────────────────────
     private LocalDateTime lastArticleCreated;
     private LocalDateTime lastLogin;
     private LocalDateTime memberSince;
-    
-    // Article le plus populaire
+
+    // ── Most viewed article (populated by article service) ─
     private PopularArticle mostViewedArticle;
-    
+
     @Data
     @Builder
     @NoArgsConstructor

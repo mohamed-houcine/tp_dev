@@ -43,21 +43,9 @@
             <p class="unverified-banner-sub">
               Check your inbox for the verification link, or resend it below.
             </p>
-
-            <!-- resend success -->
-            <div class="resend-success" *ngIf="resendSuccess">
-              ✓ {{ resendSuccess }}
-            </div>
-            <!-- resend error -->
-            <div class="resend-error" *ngIf="resendError">
-              {{ resendError }}
-            </div>
-
-            <button
-              type="button"
-              class="resend-btn"
-              (click)="resendVerification()"
-              [disabled]="isResending">
+            <div class="resend-success" *ngIf="resendSuccess">✓ {{ resendSuccess }}</div>
+            <div class="resend-error" *ngIf="resendError">{{ resendError }}</div>
+            <button type="button" class="resend-btn" (click)="resendVerification()" [disabled]="isResending">
               <span *ngIf="isResending" class="btn-spinner"></span>
               {{ isResending ? 'Sending...' : 'Resend verification email' }}
             </button>
@@ -67,18 +55,9 @@
         <!-- Email -->
         <div class="input-form">
           <label for="email">Email</label>
-          <div class="input-box"
-               [class.invalid]="emailRef.invalid && (emailRef.touched || f.submitted)">
-            <input
-              type="email"
-              id="email"
-              name="email"
-              [(ngModel)]="email"
-              #emailRef="ngModel"
-              placeholder="Enter your email"
-              required
-              email
-            >
+          <div class="input-box" [class.invalid]="emailRef.invalid && (emailRef.touched || f.submitted)">
+            <input type="email" id="email" name="email" [(ngModel)]="email" #emailRef="ngModel"
+              placeholder="Enter your email" required email>
           </div>
           <div class="error" *ngIf="emailRef.invalid && (emailRef.touched || f.submitted)">
             <span *ngIf="emailRef.errors?.['required']">Email is required</span>
@@ -89,22 +68,11 @@
         <!-- Password -->
         <div class="input-form">
           <label for="password">Password</label>
-          <div class="input-box"
-               [class.invalid]="passwordRef.invalid && (passwordRef.touched || f.submitted)">
-            <input
-              [type]="showPassword ? 'text' : 'password'"
-              id="password"
-              name="password"
-              [(ngModel)]="password"
-              #passwordRef="ngModel"
-              placeholder="Enter your password"
-              required
-              minlength="6"
-            >
-            <span
-              [class]="showPassword ? 'right-icon icon-eye-off' : 'right-icon icon-eye'"
-              (click)="showPassword = !showPassword"
-            ></span>
+          <div class="input-box" [class.invalid]="passwordRef.invalid && (passwordRef.touched || f.submitted)">
+            <input [type]="showPassword ? 'text' : 'password'" id="password" name="password"
+              [(ngModel)]="password" #passwordRef="ngModel" placeholder="Enter your password" required minlength="6">
+            <span [class]="showPassword ? 'right-icon icon-eye-off' : 'right-icon icon-eye'"
+              (click)="showPassword = !showPassword"></span>
           </div>
           <div class="error" *ngIf="passwordRef.invalid && (passwordRef.touched || f.submitted)">
             <span *ngIf="passwordRef.errors?.['required']">Password is required</span>
@@ -118,12 +86,10 @@
             <input type="checkbox" name="rememberMe" [(ngModel)]="rememberMe">
             <span>Remember me</span>
           </label>
-          <a routerLink="/forgot-password" class="forgot-password">Forgot password?</a>
+          <a routerLink="/forgot-password" class="forgot-password">Forgot password</a>
         </div>
 
-        <!-- Generic error (not unverified) -->
-        <div class="error" *ngIf="error && !emailNotVerified"
-             style="margin-bottom: 14px; text-align: center;">
+        <div class="error" *ngIf="error && !emailNotVerified" style="margin-bottom: 14px; text-align: center;">
           {{ error }}
         </div>
 
@@ -139,7 +105,7 @@
         </div>
 
         <div class="signup-link">
-          Don't have an account?<a routerLink="/register">Sign Up</a>
+          Don't have an account? <a routerLink="/register"><strong>Sign Up</strong></a>
         </div>
 
       </form>
